@@ -1,10 +1,10 @@
 # Student Management System
 
-A full-stack web application built to manage student records using React, Spring Boot, and MySQL.
+A full-stack Student Management System developed using **React.js, Java, Spring Boot, and MySQL**. This project demonstrates REST API development, database integration, and communication between frontend and backend applications.
 
 ## 🚀 Technologies Used
 
-**Frontend**
+### Frontend
 - React.js
 - JavaScript
 - HTML5
@@ -12,55 +12,95 @@ A full-stack web application built to manage student records using React, Spring
 - Axios
 - React Router
 
-**Backend**
+### Backend
 - Java
 - Spring Boot
 - Spring Data JPA
-- REST APIs
+- Hibernate
+- RESTful APIs
 - Maven
+- Lombok
 
-**Database**
+### Database
 - MySQL
 
-**Tools**
-- Git
-- GitHub
+### Development Tools
+- Git and GitHub
 - Visual Studio Code
 - IntelliJ IDEA
 
-## ✨ Features
+## ✨ Backend Features
 
-- Add new student records.
-- View student details.
+- Create student records.
+- Retrieve student details by ID.
+- Retrieve all student records.
 - Update existing student information.
 - Delete student records.
-- Frontend and backend integration using REST APIs.
-- Store and manage student data using MySQL.
+- Handle missing student records using custom exceptions.
+- Transfer data using DTOs.
+- Map between DTO and Entity objects.
+- Integrate MySQL using Spring Data JPA.
 
-## 📁 Project Structure
+## 🔗 REST API Endpoints
+
+Base URL: `/api/students`
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/students` | Create a student |
+| GET | `/api/students` | Retrieve all students |
+| GET | `/api/students/{id}` | Retrieve a student by ID |
+| PUT | `/api/students/{id}` | Update student details |
+| DELETE | `/api/students/{id}` | Delete a student |
+
+## 🗄️ Database Structure
+
+**Table Name:** `students`
+
+| Column | Data Type | Constraints |
+|---|---|---|
+| id | BIGINT | Primary Key, Auto Increment |
+| first_name | VARCHAR | |
+| last_name | VARCHAR | |
+| email | VARCHAR | NOT NULL, UNIQUE |
+
+## 🏗️ Backend Architecture
+
+The backend follows a layered architecture:
 
 ```text
-student-management-system/
-│
-├── sms-backend/
-│   ├── src/
-│   ├── pom.xml
-│   └── mvnw
-│
-├── sms-frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
-│
-├── .gitignore
-└── README.md
+sms-backend/
+    |
+    └── src/main/java/
+          |
+          └── surya.project.sms_backend/
+                |
+                ├── controller/
+                |     └── StudentController
+                |
+                ├── service/
+                |     ├── StudentService
+                |     └── StudentServiceImpl
+                |
+                ├── repository/
+                |     └── StudentRepository
+                |
+                ├── entity/
+                |     └── Student
+                |
+                ├── dto/
+                |     └── StudentDto
+                |
+                ├── mapper/
+                |     └── StudentMapper
+                |
+                └── exception/
+                      └── ResourceNotFoundException
 ```
 
 ## ⚙️ Installation and Setup
 
 ### Prerequisites
-
-Install the following:
 
 - Java JDK
 - Node.js and npm
@@ -77,7 +117,7 @@ git clone https://github.com/surya302k-lang/student-management-system.git
 
 - Start your MySQL server.
 - Create a database for the project.
-- Configure your database URL, username, and password in the backend's `application.properties` file.
+- Configure the database URL, username, and password in `sms-backend/src/main/resources/application.properties`.
 
 **Note:** The `application.properties` file is excluded from this repository to protect database credentials.
 
@@ -89,7 +129,7 @@ Open a terminal:
 cd sms-backend
 ```
 
-Run:
+Run the Spring Boot application:
 
 ```bash
 .\mvnw.cmd spring-boot:run
@@ -109,7 +149,7 @@ Install dependencies:
 npm install
 ```
 
-Start the React application:
+Start the development server:
 
 ```bash
 npm run dev
@@ -117,12 +157,22 @@ npm run dev
 
 Open the local URL displayed in the terminal.
 
-## 🔗 Repository
+## 📚 Concepts Practiced
 
-[GitHub – Student Management System](https://github.com/surya302k-lang/student-management-system)
+- Java Object-Oriented Programming
+- Spring Boot application development
+- REST API design and implementation
+- CRUD operations
+- Spring Data JPA and Hibernate
+- DTO and Entity mapping
+- Layered application architecture
+- MySQL database integration
+- React frontend and backend integration
 
 ## 👨‍💻 Developer
 
 **Surya**
 
 GitHub: [surya302k-lang](https://github.com/surya302k-lang)
+
+Project Repository: [Student Management System](https://github.com/surya302k-lang/student-management-system)
