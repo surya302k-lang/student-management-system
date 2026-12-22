@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+target/
+.env
+.env.*
+*.log
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+# Ignore Spring Boot database configuration
+sms-backend/src/main/resources/application.properties
